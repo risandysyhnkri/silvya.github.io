@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Letter For Silvya 💌</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Typed JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Segoe UI',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      overflow-x:hidden;
+      background:linear-gradient(-45deg,#ffd6ea,#f3d1ff,#d9f1ff,#ffe9f6);
+      background-size:400% 400%;
+      animation:bg 12s ease infinite;
+      position:relative;
+      color:#444;
+    }
+
+    @keyframes bg{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    /* Floating Hearts */
+
+    .floating{
+      position:fixed;
+      bottom:-50px;
+      font-size:25px;
+      animation:floatUp linear infinite;
+      opacity:.7;
+      pointer-events:none;
+      z-index:1;
+    }
+
+    @keyframes floatUp{
+      0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+      }
+
+      20%{
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    .container{
+      max-width:900px;
+      margin:auto;
+      padding:40px 20px 100px;
+      position:relative;
+      z-index:2;
+    }
+
+    .header{
+      text-align:center;
+      margin-bottom:35px;
+      animation:fadeDown 1s ease;
+    }
+
+    .header h1{
+      font-size:3rem;
+      color:#ff4f95;
+      margin-bottom:10px;
+      text-shadow:0 0 15px rgba(255,255,255,.8);
+    }
+
+    .header p{
+      color:#6b5b95;
+      font-size:1.1rem;
+    }
+
+    @keyframes fadeDown{
+      from{
+        opacity:0;
+        transform:translateY(-40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .letter-box{
+      background:rgba(255,255,255,.75);
+      backdrop-filter:blur(12px);
+      border-radius:30px;
+      padding:35px;
+      box-shadow:0 10px 40px rgba(255,105,180,.2);
+      line-height:1.9;
+      font-size:1.08rem;
+      animation:fadeUp 1.2s ease;
+      border:2px solid rgba(255,255,255,.4);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .letter-box::before{
+      content:'💌';
+      position:absolute;
+      top:15px;
+      right:20px;
+      font-size:35px;
+      opacity:.2;
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    #typed-text{
+      white-space:pre-line;
+      min-height:300px;
+    }
+
+    /* Buttons */
+
+    .buttons{
+      margin-top:35px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 28px;
+      border:none;
+      border-radius:50px;
+      text-decoration:none;
+      color:white;
+      font-weight:700;
+      cursor:pointer;
+      transition:.3s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .btn:hover{
+      transform:translateY(-4px) scale(1.03);
+    }
+
+    .btn-back{
+      background:linear-gradient(45deg,#8d7dff,#b98cff);
+      box-shadow:0 8px 20px rgba(141,125,255,.3);
+    }
+
+    .btn-surprise{
+      background:linear-gradient(45deg,#ff5fa2,#ff84c1);
+      box-shadow:0 8px 20px rgba(255,95,162,.3);
+    }
+
+    .btn-home{
+      background:linear-gradient(45deg,#5fc9ff,#7f9dff);
+      box-shadow:0 8px 20px rgba(95,201,255,.3);
+    }
+
+    /* Music Button */
+
+    .music-btn{
+      position:fixed;
+      bottom:25px;
+      right:25px;
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      border:none;
+      background:white;
+      color:#ff4f95;
+      font-size:22px;
+      cursor:pointer;
+      z-index:99;
+      box-shadow:0 10px 25px rgba(0,0,0,.15);
+      transition:.3s;
+    }
+
+    .music-btn:hover{
+      transform:scale(1.1);
+    }
+
+    /* Modal */
+
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.7);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      opacity:0;
+      visibility:hidden;
+      transition:.4s;
+      z-index:999;
+      padding:20px;
+    }
+
+    .modal.active{
+      opacity:1;
+      visibility:visible;
+    }
+
+    .modal-content{
+      background:white;
+      width:100%;
+      max-width:650px;
+      border-radius:30px;
+      padding:35px;
+      position:relative;
+      animation:popup .4s ease;
+    }
+
+    @keyframes popup{
+      from{
+        transform:scale(.7);
+        opacity:0;
+      }
+      to{
+        transform:scale(1);
+        opacity:1;
+      }
+    }
+
+    .close{
+      position:absolute;
+      top:15px;
+      right:20px;
+      font-size:30px;
+      cursor:pointer;
+      color:#ff4f95;
+    }
+
+    .modal h2{
+      text-align:center;
+      color:#ff4f95;
+      margin-bottom:20px;
+    }
+
+    .playlist{
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+    }
+
+    .song{
+      background:#fff0f6;
+      padding:15px;
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      gap:15px;
+      transition:.3s;
+    }
+
+    .song:hover{
+      transform:translateX(6px);
+      background:#ffe5f1;
+    }
+
+    .song img{
+      width:55px;
+      height:55px;
+      object-fit:cover;
+      border-radius:12px;
+    }
+
+    .song-info{
+      flex:1;
+    }
+
+    .song-info h4{
+      color:#ff4f95;
+      margin-bottom:4px;
+    }
+
+    .song button{
+      border:none;
+      background:#ff4f95;
+      color:white;
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      cursor:pointer;
+    }
+
+    .footer{
+      text-align:center;
+      margin-top:30px;
+      color:#7b6f8e;
+      font-size:.95rem;
+    }
+
+    @media(max-width:768px){
+
+      .header h1{
+        font-size:2.2rem;
+      }
+
+      .letter-box{
+        padding:25px;
+        font-size:1rem;
+      }
+
+      .buttons{
+        flex-direction:column;
+      }
+
+      .btn{
+        width:100%;
+        text-align:center;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating Decorations -->
+  <div class="floating" style="left:5%; animation-duration:10s;">💖</div>
+  <div class="floating" style="left:20%; animation-duration:13s;">✨</div>
+  <div class="floating" style="left:35%; animation-duration:11s;">💕</div>
+  <div class="floating" style="left:50%; animation-duration:15s;">🌸</div>
+  <div class="floating" style="left:65%; animation-duration:12s;">💗</div>
+  <div class="floating" style="left:80%; animation-duration:16s;">🧸</div>
+  <div class="floating" style="left:92%; animation-duration:14s;">✨</div>
+
+  <div class="container">
+
+    <div class="header">
+      <h1>For My Dearest Love 💖</h1>
+      <p>A little letter from my heart to yours ✨</p>
+    </div>
+
+    <div class="letter-box">
+      <div id="typed-text"></div>
+    </div>
+
+    <div class="buttons">
+
+      <a href="cake.html" class="btn btn-back">
+        ← Back To Cake
+      </a>
+
+      <button class="btn btn-surprise" id="openModal">
+        🎁 Open Surprise
+      </button>
+
+      <a href="index.html" class="btn btn-home">
+        🏠 Back To Home
+      </a>
+
+    </div>
+
+    <div class="footer">
+      Made with love by Risandy Syahnakri 🤍
+    </div>
+
+  </div>
+
+  <!-- Surprise Modal -->
+
+  <div class="modal" id="modal">
+
+    <div class="modal-content">
+
+      <span class="close" id="closeModal">&times;</span>
+
+      <h2>Our Songs 💕</h2>
+
+      <div class="playlist">
+
+        <div class="song">
+          <img src="1.jpg">
+          <div class="song-info">
+            <h4>Until I Found You</h4>
+            <p>Stephen Sanchez</p>
+          </div>
+          <button>▶</button>
+        </div>
+
+        <div class="song">
+          <img src="2.jpg">
+          <div class="song-info">
+            <h4>Perfect</h4>
+            <p>Ed Sheeran</p>
+          </div>
+          <button>▶</button>
+        </div>
+
+        <div class="song">
+          <img src="3.jpg">
+          <div class="song-info">
+            <h4>Blue</h4>
+            <p>Yung Kai</p>
+          </div>
+          <button>▶</button>
+        </div>
+
+        <div class="song">
+          <img src="4.jpg">
+          <div class="song-info">
+            <h4>About You</h4>
+            <p>The 1975</p>
+          </div>
+          <button>▶</button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Music Button -->
+
+  <button class="music-btn" id="musicBtn">
+    <i class="fas fa-volume-mute"></i>
+  </button>
+
+  <!-- Background Music -->
+
+  <audio id="bgMusic" loop>
+  <source src="assets/music/kasihputih.mp3" type="audio/mpeg">
+</audio>
+
+  <script>
+
+    // Typed Letter
+
+    const letter = `
+To my dearest love, Silvya Rahma 🤍
+
+Happy 21st Birthday, sayangku.
+
+Aku masih nggak percaya kalau akhirnya kita bisa sampai di titik ini.
+Dari semua perjalanan yang pernah kita lewati,
+siapa sangka seseorang yang dulu terasa asing,
+sekarang jadi rumah paling nyaman buat aku.
+
+Terima kasih karena sudah bertahan sampai hari ini.
+Terima kasih untuk semua perhatian kecilmu,
+semua tawa,
+semua cerita random kita sampai larut malam,
+dan semua kenangan sederhana yang selalu berhasil bikin aku bahagia.
+
+Aku berharap di usia kamu yang ke-21 ini,
+semua hal baik datang ke hidup kamu.
+
+Semoga langkah kamu selalu dipermudah,
+hatimu selalu dijaga,
+kesehatanmu selalu baik,
+dan semua impianmu tercapai satu per satu.
+
+Dan kalau semesta mengizinkan...
+aku ingin tetap jadi salah satu alasan bahagia itu.
+
+Aku ingin ada di lebih banyak cerita kamu ke depannya.
+Lebih banyak ulang tahun,
+lebih banyak pelukan,
+lebih banyak perjalanan kecil,
+dan lebih banyak kenangan indah bersama kamu.
+
+Happy Birthday, cintaku 🤍
+
+Thank you for staying.
+Thank you for choosing me.
+And thank you for becoming one of the best things that ever happened in my life.
+
+With all my love,
+Risandy Syahnakri 💖
+`;
+
+    new Typed('#typed-text', {
+      strings:[letter],
+      typeSpeed:28,
+      showCursor:true,
+      cursorChar:'|'
+    });
+
+    // Modal
+
+    const modal = document.getElementById('modal');
+    const openModal = document.getElementById('openModal');
+    const closeModal = document.getElementById('closeModal');
+
+    openModal.addEventListener('click', ()=>{
+
+      modal.classList.add('active');
+
+      confetti({
+        particleCount:150,
+        spread:90,
+        origin:{ y:0.6 }
+      });
+
+    });
+
+    closeModal.addEventListener('click', ()=>{
+      modal.classList.remove('active');
+    });
+
+    window.addEventListener('click',(e)=>{
+      if(e.target === modal){
+        modal.classList.remove('active');
+      }
+    });
+
+    // Music
+
+    const musicBtn = document.getElementById('musicBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    const icon = musicBtn.querySelector('i');
+
+    let playing = false;
+
+    musicBtn.addEventListener('click', async ()=>{
+
+      try{
+
+        if(!playing){
+
+          await bgMusic.play();
+
+          icon.classList.remove('fa-volume-mute');
+          icon.classList.add('fa-volume-up');
+
+        }else{
+
+          bgMusic.pause();
+
+          icon.classList.remove('fa-volume-up');
+          icon.classList.add('fa-volume-mute');
+
+        }
+
+        playing = !playing;
+
+      }catch(err){
+
+        console.log(err);
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>

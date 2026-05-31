@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Memory Lane 💖</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg,#ffb6d9,#caa6ff,#ffd6ea);
+      overflow-x:hidden;
+      min-height:100vh;
+      color:white;
+      position:relative;
+    }
+
+    /* Floating Hearts */
+    .heart{
+      position:fixed;
+      bottom:-20px;
+      color:white;
+      font-size:20px;
+      animation:floatUp linear infinite;
+      opacity:0.7;
+      z-index:0;
+      pointer-events:none;
+    }
+
+    @keyframes floatUp{
+      0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+      }
+
+      20%{
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    .container{
+      width:100%;
+      max-width:1300px;
+      margin:auto;
+      padding:60px 20px;
+      position:relative;
+      z-index:2;
+    }
+
+    /* Header */
+    .title{
+      text-align:center;
+      margin-bottom:25px;
+    }
+
+    .title h1{
+      font-size:4rem;
+      margin-bottom:15px;
+      text-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .title p{
+      max-width:750px;
+      margin:auto;
+      line-height:1.9;
+      font-size:1.1rem;
+    }
+
+    /* Buttons */
+    .controls{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+      margin-top:35px;
+      margin-bottom:50px;
+    }
+
+    .btn{
+      border:none;
+      padding:15px 30px;
+      border-radius:50px;
+      background:white;
+      color:#ff4fa1;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+      font-size:15px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.05);
+    }
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:35px;
+    }
+
+    .card{
+      background:white;
+      border-radius:25px;
+      overflow:hidden;
+      position:relative;
+      transform:rotate(var(--rotate));
+      transition:0.4s ease;
+      box-shadow:0 15px 35px rgba(0,0,0,0.18);
+
+      opacity:0;
+      transform:translateY(50px) rotate(var(--rotate));
+    }
+
+    .card.show{
+      opacity:1;
+      transform:translateY(0) rotate(var(--rotate));
+    }
+
+    .card:hover{
+      transform:scale(1.04) rotate(0deg);
+      box-shadow:0 20px 45px rgba(255,105,180,0.4);
+    }
+
+    .card img{
+      width:100%;
+      height:360px;
+      object-fit:cover;
+      display:block;
+    }
+
+    .caption{
+      padding:22px;
+      color:#444;
+      line-height:1.9;
+      font-size:15px;
+      min-height:180px;
+    }
+
+    /* Emoji */
+    .emoji{
+      position:absolute;
+      top:15px;
+      right:15px;
+      width:58px;
+      height:58px;
+      border-radius:50%;
+      background:#ff4fa1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:25px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Tape */
+    .tape{
+      width:90px;
+      height:25px;
+      background:rgba(255,255,255,0.45);
+      position:absolute;
+      top:15px;
+      left:50%;
+      transform:translateX(-50%) rotate(-5deg);
+      backdrop-filter:blur(5px);
+    }
+
+    /* Footer */
+    .footer{
+      text-align:center;
+      margin-top:80px;
+      line-height:2;
+    }
+
+    .footer h2{
+      font-size:2.2rem;
+      margin-bottom:20px;
+    }
+
+    /* Responsive */
+    @media(max-width:768px){
+
+      .title h1{
+        font-size:2.7rem;
+      }
+
+      .title p{
+        font-size:1rem;
+      }
+
+      .card img{
+        height:300px;
+      }
+
+      .caption{
+        min-height:auto;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<div id="hearts"></div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+  <source src="kasihputih.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+  <!-- Title -->
+  <div class="title">
+    <h1>Our Memory Lane 💖</h1>
+
+    <p>
+      Every memory with you feels magical.
+      Thank you for being my comfort,
+      my happiness,
+      and the most beautiful part of my life ✨
+    </p>
+  </div>
+
+  <!-- Buttons -->
+  <div class="controls">
+
+    <button class="btn" id="playMusic">
+      🎵 Play Music
+    </button>
+
+    <button class="btn" id="slideBtn">
+      ▶ Start Slideshow
+    </button>
+
+  </div>
+
+  <!-- Gallery -->
+  <div class="gallery" id="gallery"></div>
+
+  <!-- Footer -->
+  <div class="footer">
+
+    <h2>Happy Birthday My Love 🎂</h2>
+
+    <p>
+      Thank you for staying,
+      understanding,
+      loving,
+      and becoming my favorite home.
+      <br><br>
+
+      I hope your new age brings happiness,
+      beautiful surprises,
+      and dreams coming true.
+      <br><br>
+
+      And I hope...
+      I can still be part of your story forever ❤️
+    </p>
+
+  </div>
+
+  <!-- Navigation -->
+  <div class="controls" style="margin-top:70px;">
+
+    <button class="btn" onclick="window.location.href='index.html'">
+      ← Back To Welcome
+    </button>
+
+    <button class="btn" onclick="window.location.href='cake.html'">
+      ✨ Next Surprise ✨
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+  // Memory Data
+  const memories = [
+
+    {
+      image:'1.jpg',
+      emoji:'🌊',
+      rotate:'-3deg',
+      caption:`This photo is funny, but it always makes me feel warm.
+      Every little laugh you make becomes my happiness.`
+    },
+
+    {
+      image:'2.jpg',
+      emoji:'🌅',
+      rotate:'2deg',
+      caption:`I love how we capture moments without realizing
+      we are creating beautiful memories together.`
+    },
+
+    {
+      image:'3.jpg',
+      emoji:'🚗',
+      rotate:'-2deg',
+      caption:`I don't need fancy places.
+      As long as I have you beside me,
+      everything already feels perfect.`
+    },
+
+    {
+      image:'4.jpg',
+      emoji:'🍕',
+      rotate:'3deg',
+      caption:`Even ordinary conversations with you
+      somehow become my favorite memories forever.`
+    },
+
+    {
+      image:'5.jpg',
+      emoji:'🏕️',
+      rotate:'-4deg',
+      caption:`Sometimes happiness is simply sitting together,
+      laughing together,
+      and forgetting the world outside.`
+    },
+
+    {
+      image:'7.jpg',
+      emoji:'🎵',
+      rotate:'1deg',
+      caption:`That night may have been ordinary for others,
+      but for me it became one of the warmest memories ever.`
+    },
+
+    {
+      image:'8.jpeg',
+      emoji:'🏰',
+      rotate:'-2deg',
+      caption:`You're the reason I love taking photos.
+      Because every picture with you feels special.`
+    },
+
+    {
+      image:'1.jpg',
+      emoji:'🏖️',
+      rotate:'2deg',
+      caption:`Among all photos,
+      I love the ones where your smile looks happiest.`
+    },
+
+    {
+      image:'2.jpg',
+      emoji:'💕',
+      rotate:'-1deg',
+      caption:`I hope one day we can look back at these memories
+      and still smile together the same way.`
+    },
+
+    {
+      image:'3.jpg',
+      emoji:'🎂',
+      rotate:'3deg',
+      caption:`Happy Birthday my love.
+      Thank you for being my comfort,
+      my happiness,
+      and my favorite person every single day ❤️`
+    }
+
+  ];
+
+  const gallery = document.getElementById('gallery');
+
+  // Generate Cards
+  memories.forEach((memory,index)=>{
+
+    const card = document.createElement('div');
+
+    card.className = 'card';
+
+    card.style.setProperty('--rotate',memory.rotate);
+
+    card.innerHTML = `
+
+      <div class="tape"></div>
+
+      <div class="emoji">
+        ${memory.emoji}
+      </div>
+
+      <img src="${memory.image}" alt="memory">
+
+      <div class="caption">
+        ${memory.caption}
+      </div>
+
+    `;
+
+    gallery.appendChild(card);
+
+    setTimeout(()=>{
+      card.classList.add('show');
+    },300 * index);
+
+  });
+
+  // Floating Hearts
+  function createHeart(){
+
+    const heart = document.createElement('div');
+
+    heart.className = 'heart';
+
+    heart.innerHTML = '❤';
+
+    heart.style.left = Math.random()*100 + 'vw';
+
+    heart.style.fontSize = (Math.random()*20 + 10) + 'px';
+
+    heart.style.animationDuration = (Math.random()*5 + 5) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+      heart.remove();
+    },10000);
+
+  }
+
+  setInterval(createHeart,300);
+
+  // Music
+  const music = document.getElementById('bgMusic');
+
+  const playMusic = document.getElementById('playMusic');
+
+  playMusic.addEventListener('click',()=>{
+
+    music.play();
+
+    playMusic.innerHTML = '💖 Music Playing';
+
+  });
+
+  // Slideshow
+  let slideInterval;
+
+  document.getElementById('slideBtn').addEventListener('click',()=>{
+
+    const cards = document.querySelectorAll('.card');
+
+    let current = 0;
+
+    clearInterval(slideInterval);
+
+    slideInterval = setInterval(()=>{
+
+      cards[current].scrollIntoView({
+        behavior:'smooth',
+        block:'center'
+      });
+
+      current++;
+
+      if(current >= cards.length){
+        current = 0;
+      }
+
+    },2500);
+
+  });
+
+  // GSAP Animation
+  gsap.from('.title h1',{
+    y:-80,
+    opacity:0,
+    duration:1.2,
+    ease:'back.out(1.7)'
+  });
+
+  gsap.from('.title p',{
+    y:30,
+    opacity:0,
+    duration:1,
+    delay:0.5
+  });
+
+  gsap.from('.controls',{
+    y:30,
+    opacity:0,
+    duration:1,
+    delay:0.8
+  });
+
+</script>
+
+</body>
+</html>
